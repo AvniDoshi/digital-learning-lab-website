@@ -21,16 +21,20 @@
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero hero-video" aria-labelledby="home-hero-title">
+      <video class="hero-media" autoplay muted loop playsinline poster="assets/dll-community-hero.jpg" aria-hidden="true">
+        <source src="assets/dll-community-hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-scrim" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <p class="eyebrow">Research · Design · Learning</p>
-          <h1>Better digital learning, <span>built together.</span></h1>
+          <h1 id="home-hero-title">Better digital learning, <span>built together.</span></h1>
           <p class="lede">At UC Irvine’s Digital Learning Lab, researchers, educators, and communities create and study new ways for people to learn, from early childhood through higher education.</p>
           <div class="btn-row"><a class="btn" href="projects.html">Explore our projects <span class="arrow">→</span></a><a class="btn btn-secondary" href="about.html">Meet the lab</a></div>
         </div>
-        <div class="hero-logo reveal"><img src="assets/dll-logo-white.png" alt="Digital Learning Lab tree and network logo" width="1464" height="1137"></div>
       </div>
+      <button class="video-control" type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span><span>Pause video</span></button>
     </section>
 
     <section class="section section-white">
