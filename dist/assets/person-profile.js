@@ -177,6 +177,19 @@ const people = {
 const slug = document.body.dataset.person;
 const person = people[slug];
 const root = document.querySelector('[data-profile-root]');
+const profileProjects = {
+  'mark-warschauer': [['Science Adventures of Luna and Leo', '../science-adventures-luna-leo.html'], ['My Story Detective', '../my-story-detective.html'], ['Science Inquiry Studio', '../science-inquiry-studio.html'], ['Computing + AI for All', '../computing-ai-for-all.html'], ['WRITE AI Center', '../write-ai-center.html']],
+  'tamara-tate': [['WRITE AI Center', '../write-ai-center.html'], ['PapyrusAI', '../papyrusai.html'], ['Fortifying Liberty’s Legacy', '../fortifying-libertys-legacy.html'], ['Agentic Coding Studio', '../agentic-coding-studio.html']],
+  'dana-saito-stehberger': [['Professional Learning', '../professional-learning.html'], ['Fortifying Liberty’s Legacy', '../fortifying-libertys-legacy.html']],
+  'beth-harnick-shapiro': [['WRITE AI Center', '../write-ai-center.html'], ['AI in Higher Education', '../ai-in-higher-education.html']],
+  'kunlei-he': [['Converse to Learn', '../converse-to-learn.html']],
+  'julian-levine': [['Converse to Learn', '../converse-to-learn.html']],
+  'jasmine-tran': [['Converse to Learn', '../converse-to-learn.html']],
+  'aria-gaston-panthaki': [['Converse to Learn', '../converse-to-learn.html']],
+  'ali-keramati': [['Agentic Coding Studio', '../agentic-coding-studio.html']],
+  'melissa-wright': [['My Story Detective', '../my-story-detective.html']],
+  'siwon-sung': [['WRITE AI Center', '../write-ai-center.html']]
+};
 
 if (!person || !root) {
   document.title = "Profile not found | UCI Digital Learning Lab";
@@ -185,11 +198,13 @@ if (!person || !root) {
   document.title = `${person.name} | UCI Digital Learning Lab`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', `Learn about ${person.name}, ${person.role} at the UCI Digital Learning Lab.`);
   const interests = person.interests.map((interest) => `<li>${interest}</li>`).join('');
-  const external = person.external ? `<a class="btn btn-secondary" href="${person.external}" target="_blank" rel="noopener">${person.externalLabel} ↗</a>` : '';
+  const projectLinks = (profileProjects[slug] || []).map(([projectName, projectHref]) => `<li><a href="${projectHref}">${projectName}</a></li>`).join('');
+  const projects = projectLinks ? `<div class="profile-projects"><h2>Current projects</h2><ul>${projectLinks}</ul></div>` : '';
+  const external = person.external ? `<a class="btn btn-secondary" href="${person.external}" target="_blank" rel="noopener">${person.externalLabel}</a>` : '';
   root.innerHTML = `
     <header class="site-header"><div class="header-inner"><a class="brand" href="../index.html" aria-label="Digital Learning Lab home"><img class="brand-logo" src="../assets/dll-logo-white.png" alt=""><span>Digital Learning Lab<small>UC Irvine</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation">☰</button><nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="../about.html">About</a><a href="../platforms.html">Platforms</a><a href="../projects.html">Projects</a><a href="../grants.html">Grants</a><a href="../people.html" aria-current="page">People</a><a href="../professional-learning.html">Professional Learning</a><a class="nav-cta" href="../get-involved.html">Get Involved</a></nav></div></header>
     <main id="main">
-      <section class="profile-hero"><div class="container profile-hero-grid"><div><div class="breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../people.html">People</a><span>/</span><span>${person.name}</span></div><p class="eyebrow">${person.group}</p><h1>${person.name}</h1><p class="profile-role">${person.role}</p><p class="profile-bio">${person.bio}</p><ul class="interest-list" aria-label="Research and professional interests">${interests}</ul><div class="profile-actions"><a class="btn btn-primary" href="../people.html">← All people</a>${external}</div></div><figure class="profile-portrait"><img src="../assets/people/${person.image}" alt="${person.name}"></figure></div></section>
+      <section class="profile-hero"><div class="container profile-hero-grid"><div><div class="breadcrumbs"><a href="../index.html">Home</a><span>/</span><a href="../people.html">People</a><span>/</span><span>${person.name}</span></div><p class="eyebrow">${person.group}</p><h1>${person.name}</h1><p class="profile-role">${person.role}</p><p class="profile-bio">${person.bio}</p>${projects}<ul class="interest-list" aria-label="Research and professional interests">${interests}</ul><div class="profile-actions"><a class="btn btn-primary" href="../people.html">All people</a>${external}</div></div><figure class="profile-portrait"><img src="../assets/people/${person.image}" alt="${person.name}"></figure></div></section>
       <section class="section section-white"><div class="container profile-context"><div><p class="eyebrow">Part of the lab</p><h2>Research, design, and connected learning.</h2></div><div><p class="lede">The Digital Learning Lab brings researchers, educators, designers, and students together to create and study more meaningful and equitable digital learning opportunities.</p><div class="btn-row"><a class="text-link" href="../projects.html">Explore DLL projects →</a><a class="text-link" href="../get-involved.html">Get involved →</a></div></div></div></section>
     </main>
     <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="../index.html"><img class="brand-logo" src="../assets/dll-logo-white.png" alt=""><span>Digital Learning Lab<small>UC Irvine</small></span></a><p>Advancing equitable and meaningful digital learning through research, design, and collaboration.</p></div><div class="footer-links"><h2>Explore</h2><a href="../platforms.html">Platforms</a><a href="../projects.html">Projects</a><a href="../grants.html">Grants</a><a href="../people.html">People</a></div><div class="footer-links"><h2>Connect</h2><a href="../professional-learning.html">Professional Learning</a><a href="../get-involved.html">Get Involved</a><a href="https://digitallearninglab.substack.com/">Substack</a></div></div><div class="footer-bottom"><span>© <span data-year></span> Digital Learning Lab, UC Irvine</span><span>Irvine, California</span></div></div></footer>`;

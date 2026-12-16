@@ -149,22 +149,111 @@ if (mainNav) {
 }
 
 if (document.body.dataset.page === 'people') {
+  const peopleProjects = {
+    'Mark Warschauer': ['Science Adventures of Luna and Leo', 'My Story Detective', 'Science Inquiry Studio', 'Computing + AI for All', 'WRITE AI Center'],
+    'Tamara Tate': ['WRITE AI Center', 'PapyrusAI', 'Fortifying Liberty’s Legacy', 'Agentic Coding Studio'],
+    'Dana Saito-Stehberger': ['Professional Learning', 'Fortifying Liberty’s Legacy'],
+    'Beth Harnick-Shapiro': ['WRITE AI Center', 'AI in Higher Education'],
+    'Tina Zhao': ['Science Inquiry Studio'],
+    'Kunlei He': ['Converse to Learn'],
+    'Julian Levine': ['Converse to Learn'],
+    'Jasmine Tran': ['Converse to Learn'],
+    'Aria Gastón-Panthaki': ['Converse to Learn'],
+    'Ali Keramati': ['Agentic Coding Studio'],
+    'Melissa Wright': ['My Story Detective'],
+    'Siwon Sung': ['WRITE AI Center']
+  };
+  document.querySelectorAll('.person-card').forEach((card) => {
+    const name = card.querySelector('h3')?.textContent.trim();
+    const projects = peopleProjects[name] || ['Lab-wide research'];
+    card.dataset.projects = projects.join('|').toLowerCase();
+    const copy = card.querySelector('.person-copy');
+    if (copy) {
+      const tags = document.createElement('ul');
+      tags.className = 'person-project-tags';
+      tags.setAttribute('aria-label', `${name} project affiliations`);
+      tags.innerHTML = projects.map((project) => `<li>${project}</li>`).join('');
+      copy.append(tags);
+    }
+  });
   const peopleContainer = document.querySelector('.section-white > .container');
   if (peopleContainer) {
     const searchBox = document.createElement('div');
     searchBox.className = 'people-search';
-    searchBox.innerHTML = '<label for="people-search-input">Search people</label><input id="people-search-input" type="search" placeholder="Search by name or role…" autocomplete="off">';
+    const projectOptions = [...new Set(Object.values(peopleProjects).flat())].sort();
+    searchBox.innerHTML = `<div><label for="people-search-input">Search people</label><input id="people-search-input" type="search" placeholder="Search by name or role…" autocomplete="off"></div><div><label for="people-project-filter">Filter by project</label><select id="people-project-filter"><option value="all">All projects</option>${projectOptions.map((project) => `<option value="${project.toLowerCase()}">${project}</option>`).join('')}<option value="lab-wide research">Lab-wide research</option></select></div><p class="filter-summary" aria-live="polite"></p>`;
     peopleContainer.prepend(searchBox);
     const input = searchBox.querySelector('input');
-    input.addEventListener('input', () => {
+    const select = searchBox.querySelector('select');
+    const summary = searchBox.querySelector('.filter-summary');
+    const filterPeople = () => {
       const query = input.value.trim().toLowerCase();
+      const project = select.value;
+      let visibleCount = 0;
       document.querySelectorAll('.person-card').forEach((card) => {
-        card.hidden = Boolean(query) && !card.textContent.toLowerCase().includes(query);
+        const matchesText = !query || card.textContent.toLowerCase().includes(query);
+        const matchesProject = project === 'all' || card.dataset.projects.includes(project);
+        card.hidden = !(matchesText && matchesProject);
+        if (!card.hidden) visibleCount += 1;
       });
       document.querySelectorAll('.name-list li').forEach((name) => {
-        name.hidden = Boolean(query) && !name.textContent.toLowerCase().includes(query);
+        name.hidden = project !== 'all' || (Boolean(query) && !name.textContent.toLowerCase().includes(query));
       });
-    });
+      summary.textContent = `${visibleCount} profile${visibleCount === 1 ? '' : 's'} shown`;
+    };
+    input.addEventListener('input', filterPeople);
+    select.addEventListener('change', filterPeople);
+    filterPeople();
+  }
+}
+
+if (document.body.dataset.page === 'grants') {
+  const currentGrants = [...document.querySelectorAll('.grant')];
+  const previousGrants = [...document.querySelectorAll('.section-sky .info-card')];
+  currentGrants.forEach((grant) => {
+    grant.dataset.grantEra = 'current';
+    const detail = grant.children[1];
+    const date = detail?.querySelector('p');
+    if (date) {
+      date.classList.add('grant-date');
+      grant.prepend(date);
+    }
+    const funder = grant.querySelector('.grant-meta strong')?.textContent.trim() || 'Other';
+    grant.dataset.grantFunder = funder;
+  });
+  previousGrants.forEach((grant) => {
+    grant.dataset.grantEra = 'previous';
+    const meta = grant.querySelector('p')?.textContent || '';
+    grant.dataset.grantFunder = meta.split('·')[0].trim() || 'Other';
+  });
+  const allGrants = [...currentGrants, ...previousGrants];
+  const firstList = document.querySelector('.grant-list');
+  if (firstList) {
+    const controls = document.createElement('div');
+    controls.className = 'grant-controls';
+    const funders = [...new Set(allGrants.map((grant) => grant.dataset.grantFunder))].sort();
+    controls.innerHTML = `<div><label for="grant-search">Search grants</label><input id="grant-search" type="search" placeholder="Search title, investigator, funder, or award…" autocomplete="off"></div><div><label for="grant-funder">Funder</label><select id="grant-funder"><option value="all">All funders</option>${funders.map((funder) => `<option value="${funder.toLowerCase()}">${funder}</option>`).join('')}</select></div><div><label for="grant-era">Grant status</label><select id="grant-era"><option value="all">Current and previous</option><option value="current">Current and recent</option><option value="previous">Previous</option></select></div><p class="filter-summary" aria-live="polite"></p>`;
+    firstList.before(controls);
+    const search = controls.querySelector('#grant-search');
+    const funder = controls.querySelector('#grant-funder');
+    const era = controls.querySelector('#grant-era');
+    const summary = controls.querySelector('.filter-summary');
+    const filterGrants = () => {
+      const query = search.value.trim().toLowerCase();
+      let visibleCount = 0;
+      allGrants.forEach((grant) => {
+        const matchesText = !query || grant.textContent.toLowerCase().includes(query);
+        const matchesFunder = funder.value === 'all' || grant.dataset.grantFunder.toLowerCase() === funder.value;
+        const matchesEra = era.value === 'all' || grant.dataset.grantEra === era.value;
+        grant.hidden = !(matchesText && matchesFunder && matchesEra);
+        if (!grant.hidden) visibleCount += 1;
+      });
+      summary.textContent = `${visibleCount} grant${visibleCount === 1 ? '' : 's'} shown`;
+    };
+    search.addEventListener('input', filterGrants);
+    funder.addEventListener('change', filterGrants);
+    era.addEventListener('change', filterGrants);
+    filterGrants();
   }
 }
 
