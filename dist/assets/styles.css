@@ -635,7 +635,13 @@ body[data-page="projects"] .project-directory .project-chip:hover { border-color
 .learning-track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-radius: 2px; background: var(--sky); }
 .learning-track > span { height: 9px; border-radius: 2px; background: var(--group-color); }
 .project-recording { margin: 24px auto 0; }
-.project-recording img { display: block; width: auto; max-width: 100%; height: auto; margin-inline: auto; }
+.project-recording { max-width: 640px; text-align: center; }
+.recording-preview-art { aspect-ratio: 8 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: linear-gradient(135deg, var(--sky), #d7e9f5); }
+.recording-preview-art img { display: block; width: 100%; height: auto; }
+.project-recording figcaption { margin-top: 8px; color: var(--ink-soft); font-size: .875rem; }
+@media (prefers-reduced-motion: reduce) {
+  .recording-preview-art img { visibility: hidden; }
+}
 .person-card a.profile-link-label { font-size: .875rem; letter-spacing: normal; text-transform: none; text-decoration: underline; text-underline-offset: .15em; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
