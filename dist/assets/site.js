@@ -52,6 +52,17 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
 }
 
 
+const filterButtons = document.querySelectorAll('[data-filter]');
+const projectGroups = document.querySelectorAll('[data-project-group]');
+filterButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    projectGroups.forEach((group) => {
+      group.hidden = filter !== 'all' && group.dataset.projectGroup !== filter;
+    });
+  });
+});
 document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = new Date().getFullYear();
 });
