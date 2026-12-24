@@ -629,10 +629,11 @@ body[data-page="projects"] .project-directory .project-chip:hover { border-color
 .learning-timeline-section { padding: 32px 0 36px; }
 .learning-timeline-inner { max-width: 900px; }
 .learning-timeline-inner h2 { margin-bottom: 14px; font-size: clamp(1.35rem, 2.8vw, 2rem); }
-.learning-timeline { --label-width: 190px; --timeline-gap: 12px; display: grid; gap: 7px; }
-.learning-stages { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-left: calc(var(--label-width) + var(--timeline-gap)); color: var(--ink-soft); font-size: .875rem; line-height: 1.15; text-align: center; }
+.learning-timeline { --label-width: 255px; --timeline-gap: 12px; display: grid; gap: 6px; }
+.learning-stages { display: grid; grid-template-columns: 3fr 5fr 3fr 4fr 2fr; align-items: end; margin-left: calc(var(--label-width) + var(--timeline-gap)); color: var(--ink-soft); font-size: .875rem; line-height: 1.15; text-align: center; }
 .learning-band { display: grid; grid-template-columns: var(--label-width) minmax(0, 1fr); align-items: center; gap: var(--timeline-gap); font-size: .875rem; font-weight: 700; line-height: 1.2; }
-.learning-track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-radius: 2px; background: var(--sky); }
+.learning-band a { width: fit-content; text-decoration: underline; text-underline-offset: .15em; }
+.learning-track { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); border-radius: 2px; background: var(--sky); }
 .learning-track > span { height: 9px; border-radius: 2px; background: var(--group-color); }
 .project-recording { margin: 24px auto 0; }
 .project-recording { max-width: 640px; text-align: center; }
