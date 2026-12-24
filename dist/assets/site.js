@@ -51,26 +51,12 @@ if (!reducedMotion && 'IntersectionObserver' in window) {
   document.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
 }
 
-const filterButtons = document.querySelectorAll('[data-filter]');
-const projectGroups = document.querySelectorAll('[data-project-group]');
-filterButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-    projectGroups.forEach((group) => {
-      group.hidden = filter !== 'all' && group.dataset.projectGroup !== filter;
-    });
-  });
-});
 
 document.querySelectorAll('[data-year]').forEach((element) => {
   element.textContent = new Date().getFullYear();
 });
 
-// Present the latest navigation language without altering the underlying page copy.
-document.querySelectorAll('a[href$="get-involved.html"]').forEach((link) => {
-  if (link.textContent.trim() === 'Get Involved') link.textContent = 'Contact';
-});
+
 
 document.querySelectorAll('a').forEach((link) => {
   link.childNodes.forEach((node) => {
@@ -104,7 +90,7 @@ const sitePages = [
   ['Grants', 'Support that moves ideas forward.', 'grants.html'],
   ['People', 'A community of curious minds.', 'people.html'],
   ['Professional Learning', 'Build confidence. Teach with purpose.', 'professional-learning.html'],
-  ['Contact', 'Bring your perspective to the lab.', 'get-involved.html'],
+  ['Get Involved', 'Bring your perspective to the lab.', 'get-involved.html'],
   ['Science Adventures of Luna and Leo', 'Early science learning', 'science-adventures-luna-leo.html'],
   ['My Story Detective', 'AI-powered early literacy', 'my-story-detective.html'],
   ['CreatiCode', 'Creative coding platform', 'creaticode.html'],
@@ -114,7 +100,8 @@ const sitePages = [
   ['Computing + AI for All', 'Computing and AI education', 'computing-ai-for-all.html'],
   ['Converse to Learn', 'Conversational learning', 'converse-to-learn.html'],
   ['Fortifying Liberty’s Legacy', 'History and civic learning', 'fortifying-libertys-legacy.html'],
-  ['CELL', 'Language and literacy project', 'cell.html'],
+  ['American Roots', 'Grade 5 history, civics, and geography', 'american-roots.html'],
+  ['Enhancing Academic Writing', 'Postsecondary writing and AI literacy', 'cell.html'],
   ['WRITE AI Center', 'Writing research and generative AI', 'write-ai-center.html'],
   ['AI in Higher Education', 'Teaching and learning with AI', 'ai-in-higher-education.html'],
   ['Completed Projects', 'Earlier work from the lab', 'completed-projects.html']
