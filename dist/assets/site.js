@@ -100,7 +100,6 @@ const sitePages = [
   ['Projects', 'Questions that cross disciplines.', 'projects.html'],
   ['Grants', 'Support that moves ideas forward.', 'grants.html'],
   ['People', 'A community of curious minds.', 'people.html'],
-  ['Professional Learning', 'Build confidence. Teach with purpose.', 'professional-learning.html'],
   ['Get Involved', 'Bring your perspective to the lab.', 'get-involved.html'],
   ['Science Adventures of Luna and Leo', 'Early science learning', 'science-adventures-luna-leo.html'],
   ['My Story Detective', 'AI-powered early literacy', 'my-story-detective.html'],
@@ -114,7 +113,6 @@ const sitePages = [
   ['American Roots', 'Grade 5 history, civics, and geography', 'american-roots.html'],
   ['Enhancing Academic Writing', 'Postsecondary writing and AI literacy', 'cell.html'],
   ['WRITE AI Center', 'Writing research and generative AI', 'write-ai-center.html'],
-  ['AI in Higher Education', 'Teaching and learning with AI', 'ai-in-higher-education.html'],
   ['Completed Projects', 'Earlier work from the lab', 'completed-projects.html']
 ];
 
@@ -150,7 +148,7 @@ if (document.body.dataset.page === 'people') {
   const peopleProjects = {
     'Mark Warschauer': ['Science Adventures of Luna and Leo', 'My Story Detective', 'Science Inquiry Studio', 'Computing + AI for All', 'WRITE AI Center'],
     'Tamara Tate': ['WRITE AI Center', 'PapyrusAI', 'Fortifying Liberty’s Legacy', 'Agentic Coding Studio'],
-    'Dana Saito-Stehberger': ['Professional Learning', 'Fortifying Liberty’s Legacy'],
+    'Dana Saito-Stehberger': ['Fortifying Liberty’s Legacy'],
     'Beth Harnick-Shapiro': ['WRITE AI Center', 'AI in Higher Education'],
     'Tina Zhao': ['Science Inquiry Studio'],
     'Kunlei He': ['Converse to Learn'],
